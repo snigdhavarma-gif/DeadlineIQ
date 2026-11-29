@@ -8,35 +8,38 @@ public class Assignment {
     private boolean completed;
 
     public Assignment(String name, LocalDate deadline,
-    int difficulty, double estimatedHours) {
-    this.name = name;
-    this.deadline = deadline;
-    this.difficulty = difficulty;
-    this.estimatedHours = estimatedHours;
-    
-    this.completed = false;
-}
+                      int difficulty, double estimatedHours) {
+        this.name = name;
+        this.deadline = deadline;
+        this.difficulty = difficulty;
+        this.estimatedHours = estimatedHours;
 
-public String getName() {
-    return name;
-}
+        // New assignments are pending by default.
+        this.completed = false;
+    }
 
-public LocalDate getDeadline() {
-    return deadline;
-}
+    public String getName() {
+        return name;
+    }
 
-public int getDifficulty() {
-    return difficulty;
-}
+    public LocalDate getDeadline() {
+        return deadline;
+    }
 
-public double getEstimatedHours() {
-    return estimatedHours;
-}
-public boolean isCompleted() {
-    return completed;
-}
+    public int getDifficulty() {
+        return difficulty;
+    }
 
-public void markCompleted() {
-    this.completed = true;
-}
+    public double getEstimatedHours() {
+        return estimatedHours;
+    }
+
+    public boolean isCompleted() {
+        return completed;
+    }
+
+    // Update completion status without removing the assignment from storage.
+    public void markCompleted() {
+        this.completed = true;
+    }
 }
