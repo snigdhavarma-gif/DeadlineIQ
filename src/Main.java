@@ -12,7 +12,7 @@ public class Main {
         ArrayList<Assignment> assignments = AssignmentStorage.loadAssignments();
 
         while (true) {
-            System.out.println("\n===== DeadlineIQ =====");
+           Dashboard.display(assignments);
             System.out.println("1. Add assignment");
             System.out.println("2. View assignments");
             System.out.println("3. View priorities");
@@ -72,6 +72,11 @@ public class Main {
 
             System.out.print("Enter deadline (YYYY-MM-DD): ");
             LocalDate deadline = LocalDate.parse(scanner.nextLine());
+            if (deadline.isBefore(LocalDate.now())) {
+             System.out.println(Dashboard.RED
+            + "Warning: This assignment is overdue!"
+            + Dashboard.RESET);
+}
 
             System.out.print("Enter difficulty (1-5): ");
             int difficulty = Integer.parseInt(scanner.nextLine());
@@ -109,16 +114,39 @@ public class Main {
             System.out.println("No assignments added yet.");
             return;
         }
+        System.out.println(Dashboard.CYAN + Dashboard.BOLD
+        + "\n========== YOUR ASSIGNMENTS =========="
+        + Dashboard.RESET);
 
-        for (Assignment task : assignments) {
-            System.out.println("Name: " + task.getName());
-            System.out.println("Deadline: " + task.getDeadline());
-            System.out.println("Difficulty: " + task.getDifficulty());
-            System.out.println("Estimated hours: " + task.getEstimatedHours());
-            System.out.println("Status: " +
-                    (task.isCompleted() ? "Completed" : "Pending"));
-            System.out.println("--------------------");
-        }
+        System.out.printf("%-20s %-12s %-10s %-8s %-12s%n",
+        "Assignment", "Deadline", "Difficulty", "Hours", "Status");
+
+            System.out.println("-".repeat(66));
+
+       for (Assignment task : assignments) {
+    String status;
+    String color;
+
+    if (task.isCompleted()) {
+        status = "Completed";
+        color = Dashboard.GREEN;
+    } else if (task.getDeadline().isBefore(LocalDate.now())) {
+        status = "Overdue";
+        color = Dashboard.RED;
+    } else {
+        status = "Pending";
+        color = Dashboard.YELLOW;
+    }
+
+    System.out.printf("%-20s %-12s %-10d %-8.1f %s%-12s%s%n",
+            task.getName(),
+            task.getDeadline(),
+            task.getDifficulty(),
+            task.getEstimatedHours(),
+            color,
+            status,
+            Dashboard.RESET);
+}
     }
 
     public static void viewPriorities(ArrayList<Assignment> assignments) {

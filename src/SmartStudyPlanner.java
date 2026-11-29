@@ -37,9 +37,20 @@ public class SmartStudyPlanner {
             System.out.println("Assignment: " + task.getName());
             System.out.println("Deadline: " + task.getDeadline());
             System.out.println("Estimated hours: " + task.getEstimatedHours());
-            System.out.println("Risk level: " + risk);
-            System.out.println("--------------------------------");
-        }
+            String color;
+
+                if (risk.startsWith("CRITICAL")) {
+                    color = Dashboard.RED;
+                } else if (risk.equals("AT RISK")) {
+                    color = Dashboard.YELLOW;
+                } else {
+                    color = Dashboard.GREEN;
+                }
+
+                System.out.println("Risk level: " + color
+                        + Dashboard.BOLD + risk + Dashboard.RESET);
+                            System.out.println("--------------------------------");
+                        }
     }
     public static void gamePlan(ArrayList<Assignment> assignments, double dailyHours) {
     ArrayList<Assignment> pending = new ArrayList<>();
@@ -77,8 +88,17 @@ public class SmartStudyPlanner {
         // Allocate only the hours available or needed.
         double allocated = Math.min(task.getEstimatedHours(), remainingHours);
 
-        System.out.printf("%d. %-20s %.2f hours%n",
-                number, task.getName(), allocated);
+       int blocks = (int) Math.round(allocated / dailyHours * 20);
+
+        String bar = "█".repeat(blocks);
+
+        System.out.printf("%d. %-20s %s%s%s %.2f hours%n",
+        number,
+        task.getName(),
+        Dashboard.CYAN,
+        bar,
+        Dashboard.RESET,
+        allocated);
 
         remainingHours -= allocated;
         number++;
